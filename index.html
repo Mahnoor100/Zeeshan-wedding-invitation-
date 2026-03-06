@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Zeeshan's Valima Reception</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-color: #f2f5eb; 
+    --accent-pink: #d8a4a4; 
+    --text-gold: #b39371;
+    --white: #ffffff;
+    --dark-text: #5d675b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Playfair Display', serif;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    position: fixed;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.05); }
+}
+
+/* ===== NEW ANIMATIONS FOR ARABIC TEXT ===== */
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes gentleGlow {
+    0%, 100% {
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.3);
+    }
+    50% {
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(216, 164, 164, 0.5);
+    }
+}
+
+/* ===== SLIDER CONTAINER ===== */
+.slider-container {
+    width: 100%;
+    height: 100vh;
+    height: -webkit-fill-available;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider-wrapper {
+    height: 100%;
+    width: 100%;
+    transition: transform 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.slide {
+    width: 100%;
+    height: 100vh;
+    height: -webkit-fill-available;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* ===== OPENER SLIDE ===== */
+#opener-slide {
+    background: linear-gradient(135deg, #667a65 0%, #8a9a87 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Heart Animation - Opener Slide mein */
+#opener-slide::before {
+    content: '❤️';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 80px;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+#opener-slide::after {
+    content: '❤️';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 80px;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite reverse;
+}
+
+/* Text Container - Arabic aur English dono ke liye */
+.text-container {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 30;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .text-container {
+        top: 80px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .text-container {
+        top: 90px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .text-container {
+        top: 90px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .text-container {
+        top: 110px !important;
+    }
+}
+
+/* ===== ARABIC TEXT WITH ANIMATION ===== */
+.arabic-text {
+    font-family: 'Amiri', 'Scheherazade', 'Traditional Arabic', serif;
+    font-size: 55px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    line-height: 1.2;
+    opacity: 0;
+    animation: fadeInScale 1.5s ease-out forwards, gentleGlow 3s ease-in-out infinite 1.5s;
+}
+
+/* English Text - with slight delay */
+.english-text {
+    font-family: 'Dancing Script', 'Playfair Display', cursive;
+    font-size: 24px;
+    font-weight: 500;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+    line-height: 1.3;
+    padding: 5px 15px;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+/* Wax Seal Container */
+.wax-seal-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 100px auto 30px auto;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Wax Seal Image */
+.wax-seal {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.wax-seal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    border: 4px solid #b39371;
+}
+
+.wax-seal:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.wax-seal:active img {
+    transform: scale(0.98);
+}
+
+/* ===== HINT TEXT - 1 BY 1 WORD ANIMATION ===== */
+.hint-text {
+    margin-top: 20px;
+    font-style: italic;
+    color: white;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    padding: 0 15px;
+}
+
+.hint-text span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: wordFadeIn 1s ease-out forwards;
+    margin: 0 1px;
+}
+
+.hint-text span:nth-child(1) { animation-delay: 0.2s; }
+.hint-text span:nth-child(2) { animation-delay: 0.6s; }
+.hint-text span:nth-child(3) { animation-delay: 1.0s; }
+.hint-text span:nth-child(4) { animation-delay: 1.4s; }
+.hint-text span:nth-child(5) { animation-delay: 1.8s; }
+.hint-text span:nth-child(6) { animation-delay: 2.2s; }
+.hint-text span:nth-child(7) { animation-delay: 2.6s; }
+
+@keyframes wordFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== HERO SLIDE ===== */
+#hero-slide {
+    background: #000;
+    padding: 0;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-content h1,
+.hero-content h2,
+.hero-content p {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.hero-content.animate h1 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+.hero-content.animate h2 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+.hero-content.animate p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.6s;
+}
+
+.hero-content h1 { 
+    font-size: clamp(24px, 6vw, 38px); 
+    letter-spacing: 2px; 
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: slideInLeft 1s ease-out 0.2s both;
+}
+.hero-content h2 { 
+    font-size: clamp(32px, 8vw, 60px); 
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: scaleIn 1s ease-out 0.4s both;
+}
+.hero-content p { 
+    font-size: clamp(18px, 5vw, 22px); 
+    font-style: italic;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: slideInRight 1s ease-out 0.6s both;
+}
+
+/* ===== INVITATION SLIDE ===== */
+#invitation-slide {
+    background: linear-gradient(135deg, #f9f5f0 0%, #f0e9e0 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.invitation-box {
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 60px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2), 0 15px 30px rgba(179, 147, 113, 0.3);
+    border: 3px solid #d8a4a4;
+    margin: 20px auto;
+    position: relative;
+    backdrop-filter: blur(5px);
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.invitation-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 80px rgba(179, 147, 113, 0.4);
+}
+
+.guest-line {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 9vw, 52px);
+    color: #b39371;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+    animation: slideInLeft 0.8s ease-out 0.2s both;
+    position: relative;
+    display: inline-block;
+}
+
+.guest-line::before,
+.guest-line::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+    color: #d8a4a4;
+    opacity: 0.6;
+}
+
+.guest-line::before {
+    left: -50px;
+}
+
+.guest-line::after {
+    right: -50px;
+}
+
+.family-line {
+    font-size: clamp(24px, 5vw, 32px);
+    letter-spacing: 3px;
+    line-height: 1.5;
+    color: #5a5a5a;
+    text-transform: uppercase;
+    word-break: break-word;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+    background: linear-gradient(135deg, #b39371, #d8a4a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: slideInRight 0.8s ease-out 0.4s both;
+    margin: 2px 0;
+}
+
+.couple-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(45px, 10vw, 45px);
+    color: #b39371;
+    margin: 0;
+    padding: 0;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+    animation: slideInRight 0.8s ease-out 0.6s both;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+}
+
+.couple-name span {
+    display: block;
+}
+
+.couple-name .ampersand {
+    font-size: clamp(48px, 8vw, 60px);
+    color: #b39371;
+    margin: 0px 0;
+}
+
+.invitation-box::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border: 2px dashed #d8a4a4;
+    border-radius: 45px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .invitation-box {
+        max-width: 600px;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .invitation-box {
+        max-width: 400px;
+        padding: 8px 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .invitation-box {
+        max-width: 320px;
+        padding: 6px 12px;
+    }
+}
+
+/* ===== DETAILS SLIDE ===== */
+#details-slide {
+    background: #6b7568;
+    padding: 15px;
+}
+
+.footer-section {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(20px, 4vh, 40px);
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+}
+
+.info-row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(15px, 4vw, 40px);
+    width: 100%;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.column {
+    flex: 1 1 auto;
+    min-width: 120px;
+    animation: fadeInUp 0.8s ease-out;
+    animation-fill-mode: both;
+}
+
+.column:nth-child(1) { animation-delay: 0.1s; }
+.column:nth-child(2) { animation-delay: 0.3s; }
+.column:nth-child(3) { animation-delay: 0.5s; }
+
+.script-font {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(20px, 5vw, 26px);
+    margin-bottom: 8px;
+    font-weight: normal;
+}
+
+.column p {
+    font-size: clamp(12px, 3.5vw, 14px);
+    margin: 4px 0;
+    opacity: 0.9;
+    word-break: break-word;
+}
+
+.timer-row {
+    display: flex;
+    gap: clamp(8px, 2vw, 15px);
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.timer-box {
+    background: #f7f6f3;
+    color: #b39371;
+    padding: clamp(10px, 3vw, 15px);
+    border-radius: 14px;
+    min-width: 60px;
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    animation: scaleIn 0.6s ease-out;
+    animation-fill-mode: both;
+    transition: all 0.3s ease;
+}
+
+.timer-box:nth-child(1) { animation-delay: 0.1s; }
+.timer-box:nth-child(2) { animation-delay: 0.2s; }
+.timer-box:nth-child(3) { animation-delay: 0.3s; }
+.timer-box:nth-child(4) { animation-delay: 0.4s; }
+
+.timer-box:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(179, 147, 113, 0.3);
+}
+
+.number {
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.timer-box:hover .number {
+    transform: scale(1.1);
+    color: #d8a4a4;
+}
+
+.unit {
+    font-size: clamp(10px, 3vw, 11px);
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* ===== MAP SLIDE ===== */
+#map-slide {
+    background: #fdfbf9;
+    padding: 15px;
+}
+
+.map-section {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.map-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 6vw, 48px);
+    color: #b39371; 
+    margin-bottom: 20px;
+    text-align: center;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.map-section p {
+    color: #5d675b;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(16px, 4vw, 18px);
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    padding: 0 10px;
+    word-break: break-word;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.map-section iframe {
+    width: 100% !important;
+    height: clamp(250px, 40vh, 350px); 
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 15px 30px rgba(179, 147, 113, 0.15);
+    animation: scaleIn 1s ease-out 0.3s both;
+}
+
+.map-icon-container {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 15px 25px;
+    border-radius: 20px;
+    background: rgba(179, 147, 113, 0.1);
+    border: 1px solid rgba(179, 147, 113, 0.3);
+}
+
+.map-icon-container i {
+    font-size: 48px;
+    color: #b39371;
+    transition: all 0.3s ease;
+}
+
+.map-icon-container span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #b39371;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 8px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.map-icon-container:hover {
+    transform: translateY(-3px);
+    background: rgba(179, 147, 113, 0.2);
+    border-color: #d8a4a4;
+}
+
+.map-icon-container:hover i {
+    transform: scale(1.1);
+    color: #d8a4a4;
+}
+
+.map-icon-container:hover span {
+    color: #d8a4a4;
+}
+
+@media (max-width: 768px) {
+    .map-icon-container i {
+        font-size: 42px;
+    }
+    
+    .map-icon-container span {
+        font-size: 14px;
+    }
+    
+    .map-icon-container {
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-icon-container i {
+        font-size: 36px;
+    }
+    
+    .map-icon-container span {
+        font-size: 13px;
+    }
+    
+    .map-icon-container {
+        padding: 10px 18px;
+    }
+}
+
+/* ===== GUEST CONTACTS SLIDE ===== */
+#contacts-slide {
+    background: var(--bg-color);
+    padding: 15px;
+}
+
+.guest-contacts {
+    width: 100%;
+    max-width: 400px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.guest-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(26px, 6vw, 30px);
+    color: #b39371;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.guest-card {
+    background: #f9f5f0;
+    padding: clamp(15px, 4vw, 18px);
+    margin-bottom: 12px;
+    border-radius: 18px;
+    border-left: 4px solid #b39371;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    animation: slideInRight 0.8s ease-out;
+    animation-fill-mode: both;
+    transition: all 0.3s ease;
+}
+
+.guest-card:nth-child(1) { animation-delay: 0.1s; }
+.guest-card:nth-child(2) { animation-delay: 0.2s; }
+.guest-card:nth-child(3) { animation-delay: 0.3s; }
+.guest-card:nth-child(4) { animation-delay: 0.4s; }
+
+.guest-card:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(179, 147, 113, 0.15);
+}
+
+.guest-name {
+    font-size: clamp(15px, 4vw, 16px);
+    font-weight: 600;
+    color: #5d675b;
+    margin-bottom: 5px;
+    word-break: break-word;
+}
+
+.guest-number {
+    font-size: clamp(13px, 3.5vw, 14px);
+    color: #888;
+    letter-spacing: 0.5px;
+    word-break: break-word;
+}
+
+.guest-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== FOOTER SLIDE ===== */
+#footer-slide {
+    background: linear-gradient(135deg, #6b7568 0%, #8a9a87 100%);
+    padding: 20px;
+}
+
+.simple-footer {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.welcome-note {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    word-break: break-word;
+    animation: fadeInUp 0.8s ease-out;
+    animation-fill-mode: both;
+}
+
+.welcome-note:nth-child(1) { animation-delay: 0.2s; }
+.welcome-note:nth-child(2) { animation-delay: 0.4s; }
+
+.hash-bold {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.thank-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(36px, 8vw, 42px);
+    color: #f9f5f0;
+    display: inline-block;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    animation: scaleIn 1s ease-out 0.6s both, heartBeat 2s ease infinite 1.6s;
+}
+
+.thank-text:hover {
+    color: #d8a4a4;
+}
+
+.scroll-btn {
+    position: fixed;
+    right: max(15px, env(safe-area-inset-right));
+    width: min(55px, 13vw);
+    height: min(55px, 13vw);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b39371, #d8a4a4);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: min(26px, 7vw);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.scroll-btn:active {
+    transform: scale(0.95);
+}
+
+.scroll-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #d8a4a4, #b39371);
+}
+
+.scroll-btn.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#scrollDownBtn {
+    bottom: max(20px, env(safe-area-inset-bottom));
+    animation: bounce 2s infinite;
+}
+
+#scrollUpBtn {
+    top: max(20px, env(safe-area-inset-top));
+    bottom: auto;
+    animation: bounceUp 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+@keyframes bounceUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+#wedding-song {
+    display: none;
+}
+
+@supports (padding: max(0px)) {
+    .slide {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+}
+
+@media (max-width: 768px) {
+    .text-container {
+        top: 15px;
+    }
+    
+    .arabic-text {
+        font-size: 42px;
+    }
+    
+    .english-text {
+        font-size: 20px;
+        padding: 4px 12px;
+    }
+    
+    .wax-seal-container {
+        width: 150px;
+        height: 150px;
+        margin-top: 90px;
+    }
+}
+
+@media (max-width: 480px) {
+    .text-container {
+        top: 10px;
+    }
+    
+    .arabic-text {
+        font-size: 36px;
+    }
+    
+    .english-text {
+        font-size: 18px;
+        padding: 4px 10px;
+    }
+    
+    .wax-seal-container {
+        width: 130px;
+        height: 130px;
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 360px) {
+    .text-container {
+        top: 8px;
+    }
+    
+    .arabic-text {
+        font-size: 30px;
+    }
+    
+    .english-text {
+        font-size: 16px;
+        padding: 3px 8px;
+    }
+    
+    .wax-seal-container {
+        width: 110px;
+        height: 110px;
+        margin-top: 70px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== AAPKA WAHI MP3 SONG - YEH HAR REFRESH PAR CHALEGA ===== -->
+<audio id="wedding-song" loop preload="auto">
+    <source src="wedding-song.mp3" type="audio/mpeg">
+    <source src="wedding-song.ogg" type="audio/ogg">
+</audio>
+
+<!-- ===== MAGIC TRICK - YEH 15 LINES ADD KI HAIN ===== -->
+<script>
+// Yeh trick browser ko dhoka degi
+(function() {
+    // Pehle audio element dhundho
+    var audio = document.getElementById('wedding-song');
+    if (!audio) return;
+    
+    audio.volume = 0.3;
+    
+    // Audio context create karo - browser ko lagta hai user interact kar raha hai
+    var AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) {
+        var audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().then(function() {
+                console.log('Audio context resumed');
+            });
+        }
+    }
+    
+    // Har possible tarike se try karo
+    function forcePlay() {
+        audio.play()
+            .then(function() {
+                console.log('✅ Audio chal gaya!');
+            })
+            .catch(function(e) {
+                console.log('❌ Audio nahi chala, dobara try...');
+                setTimeout(forcePlay, 500);
+            });
+    }
+    
+    // Page load par try karo
+    window.addEventListener('load', function() {
+        setTimeout(forcePlay, 500);
+    });
+    
+    // User click par bhi try karo
+    document.addEventListener('click', function() {
+        audio.play().catch(function() {});
+    }, { once: true });
+    
+    // Touch par bhi try karo
+    document.addEventListener('touchstart', function() {
+        audio.play().catch(function() {});
+    }, { once: true });
+    
+    // Har 1 second mein try karo jab tak chal na jaye
+    forcePlay();
+})();
+</script>
+
+<button class="scroll-btn" id="scrollDownBtn" onclick="nextSlide()">
+    <i class="fas fa-chevron-down"></i>
+</button>
+
+<button class="scroll-btn" id="scrollUpBtn" onclick="prevSlide()">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<div class="slider-container">
+    <div class="slider-wrapper" id="sliderWrapper">
+        <!-- Opener Slide -->
+        <div class="slide" id="opener-slide">
+            <div class="text-container">
+                <div class="arabic-text">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+                <div class="english-text">"And We created you in pairs"</div>
+            </div>
+            
+            <div class="wax-seal-container" onclick="openEnvelope()">
+                <div class="wax-seal">
+                    <img src="seal.png" alt="Wax Seal">
+                </div>
+            </div>
+            
+            <div class="hint-text">
+                <span>✨</span>
+                <span>Witness</span>
+                <span>The</span>
+                <span>Occasion</span>
+                <span>With</span>
+                <span>Love</span>
+                <span>✨</span>
+            </div>
+        </div>
+
+        <!-- Hero Slide -->
+        <div class="slide" id="hero-slide">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content" id="heroContent">
+                <h1>Welcome to</h1>
+                <h2>Zeeshan & Anum</h2>
+                <p>Valima Reception</p>
+            </div>
+        </div>
+
+        <!-- Invitation Slide -->
+        <div class="slide" id="invitation-slide">
+            <div class="invitation-box">
+                <h5 class="guest-line">Be Our Guest!</h5>
+                <p class="family-line">
+                    YOUR PARTICIPATION IS AWAITED IN THE VALIMA RECEPTION OF
+                </p>
+                <div class="couple-name">
+                    <span>Zeeshan</span>
+                    <span class="ampersand">&</span>
+                    <span>Anum</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Slide -->
+        <div class="slide" id="details-slide">
+            <div class="footer-section">
+                <div class="info-row">
+                    <div class="column">
+                        <h3 class="script-font">Date</h3>
+                        <p>Friday, 27th March </p>
+                    </div>
+                    <div class="column">
+                        <h3 class="script-font">Time</h3>
+                        <p>8:00 PM</p>
+                    </div>
+                    <div class="column">
+                        <h3 class="script-font">Dinner</h3>
+                        <p>9:00 PM</p>
+                    </div>
+                </div>
+                <div class="timer-row">
+                    <div class="timer-box">
+                        <span class="number" id="days">00</span>
+                        <span class="unit">Days</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="number" id="hours">00</span>
+                        <span class="unit">Hours</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="number" id="minutes">00</span>
+                        <span class="unit">Minutes</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="number" id="seconds">00</span>
+                        <span class="unit">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Slide -->
+        <div class="slide" id="map-slide">
+            <div class="map-section">
+                <h3 class="map-title">At</h3>
+                <p>
+                    "Plot# 12 Main Pakistan Bazaar, Near Iqbal Market Police Station, Sector 11 1/2, Orangi Town Karachi"
+                </p>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.998574598477!2d67.003567!3d24.896278!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb36b13f8c3a2bb%3A0x5e31d93e0127a337!2sFoundation%20Banquet!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0; border-radius:15px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                
+                <div class="map-icon-container" onclick="openGoogleMap()">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Maps</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacts Slide -->
+        <div class="slide" id="contacts-slide">
+            <section class="guest-contacts">
+                <h3 class="guest-title">R.S.V.Ps</h3>
+                <div class="guest-card">
+                    <div class="guest-name">Muhammad Ramzan Meo</div>
+                    <div class="guest-number">+92 321 3830836</div>
+                </div>
+                <div class="guest-card">
+                    <div class="guest-name">Muhammad Imran Meo</div>
+                    <div class="guest-number">+92 333 3032662</div>
+                </div>
+                <div class="guest-card">
+                    <div class="guest-name">Muhammad Rehan Meo</div>
+                    <div class="guest-number">+92 344 2381389</div>
+                </div>
+                <div class="guest-card">
+                    <div class="guest-name">Muhammad Zeeshan Ahmad</div>
+                    <div class="guest-number">+92 345 3207469</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer Slide -->
+        <div class="slide" id="footer-slide">
+            <footer class="simple-footer">
+                <p class="welcome-note">
+                    Together we begin our forever.<br> Your presence will make it truly special.
+                </p>
+                <p class="welcome-note">
+                    <span class="hash-bold">#</span>ShaNum
+                </p>
+                <span class="thank-text">Thank You!</span>
+            </footer>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== SLIDER VARIABLES =====
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const scrollDownBtn = document.getElementById('scrollDownBtn');
+const scrollUpBtn = document.getElementById('scrollUpBtn');
+let slideCount = slides.length;
+let touchStartY = 0;
+let touchEndY = 0;
+let isAnimating = false;
+
+// ===== AUTO SCROLL KE LIYE VARIABLE =====
+let autoScrollInterval = null;
+
+for (let i = 1; i < slides.length; i++) {
+    slides[i].style.display = 'none';
+}
+
+scrollDownBtn.style.display = 'none';
+scrollUpBtn.style.display = 'none';
+
+function setSlideHeight() {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+    
+    slides.forEach(slide => {
+        slide.style.height = `${window.innerHeight}px`;
+    });
+}
+
+window.addEventListener('resize', setSlideHeight);
+window.addEventListener('orientationchange', setSlideHeight);
+setSlideHeight();
+
+document.addEventListener('touchstart', (e) => {
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+    touchEndY = e.changedTouches[0].clientY;
+    handleSwipe();
+}, { passive: true });
+
+function handleSwipe() {
+    if (isAnimating) return;
+    
+    const swipeDistance = touchStartY - touchEndY;
+    const minSwipeDistance = 50;
+    
+    if (Math.abs(swipeDistance) > minSwipeDistance) {
+        if (swipeDistance > 0) {
+            if (currentSlide < slideCount - 1) {
+                nextSlide();
+            }
+        } else {
+            if (currentSlide > 0) {
+                prevSlide();
+            }
+        }
+    }
+}
+
+function openEnvelope() {
+    // Audio already play ho raha hai magic trick se
+    
+    setTimeout(() => {
+        nextSlide();
+        
+        setTimeout(() => {
+            document.getElementById('heroContent').classList.add('animate');
+        }, 500);
+        
+        scrollDownBtn.style.display = 'flex';
+        
+        startTimer();
+        
+        // ===== AUTO SCROLL START - Har 3 second baad next slide =====
+        startAutoScroll();
+        
+    }, 500);
+}
+
+// ===== AUTO SCROLL FUNCTION =====
+function startAutoScroll() {
+    if (autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+    }
+    
+    autoScrollInterval = setInterval(() => {
+        if (currentSlide < slideCount - 1) {
+            nextSlide();
+        } else {
+            stopAutoScroll();
+        }
+    }, 3000);
+}
+
+function stopAutoScroll() {
+    if (autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+        autoScrollInterval = null;
+    }
+}
+
+function nextSlide() {
+    if (isAnimating) return;
+    if (currentSlide < slideCount - 1) {
+        isAnimating = true;
+        
+        slides[currentSlide].style.display = 'none';
+        currentSlide++;
+        slides[currentSlide].style.display = 'flex';
+        
+        if (currentSlide === 2) {
+            document.querySelector('.invitation-box').classList.add('animate');
+        }
+        
+        if (currentSlide === 5) {
+            animateGuestCards();
+        }
+        
+        updateButtons();
+        
+        setTimeout(() => {
+            isAnimating = false;
+        }, 300);
+    } else {
+        stopAutoScroll();
+    }
+}
+
+function prevSlide() {
+    if (isAnimating) return;
+    if (currentSlide > 0) {
+        isAnimating = true;
+        
+        slides[currentSlide].style.display = 'none';
+        currentSlide--;
+        slides[currentSlide].style.display = 'flex';
+        
+        updateButtons();
+        
+        setTimeout(() => {
+            isAnimating = false;
+        }, 300);
+    }
+}
+
+function updateButtons() {
+    if (currentSlide < slideCount - 1) {
+        scrollDownBtn.classList.remove('hide');
+    } else {
+        scrollDownBtn.classList.add('hide');
+    }
+    
+    if (currentSlide >= 2) {
+        scrollUpBtn.style.display = 'flex';
+        scrollUpBtn.classList.remove('hide');
+    } else {
+        scrollUpBtn.classList.add('hide');
+    }
+}
+
+function animateGuestCards() {
+    const cards = document.querySelectorAll('.guest-card');
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.classList.add('show');
+        }, index * 200);
+    });
+}
+
+function startTimer() {
+    const eventTime = new Date("March 27, 2026 20:00:00").getTime();
+    
+    setInterval(function() {
+        const now = new Date().getTime();
+        const diff = eventTime - now;
+
+        if (diff > 0) {
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+    }, 1000);
+}
+
+function openGoogleMap() {
+    window.open("https://www.google.com/maps/place/Foundation+banquet/@24.9581187,66.9820591,17z/data=!3m1!4b1!4m6!3m5!1s0x3eb36b13f8c3a2bb:0x5e31d93e0127a337!8m2!3d24.9581187!4d66.9820591!16s%2Fg%2F11qmr9lc4_!17m2!4m1!1e3!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDMwMS4xIKXMDSoASAFQAw%3D%3D", "_blank");
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const guestCards = document.querySelectorAll('.guest-card');
+    guestCards.forEach(card => {
+        card.classList.remove('show');
+    });
+    
+    // ===== 3 SECOND BAAD WEBSITE AUTO-OPEN =====
+    setTimeout(() => {
+        openEnvelope();
+    }, 4000);
+});
+
+// ===== AGAR USER MANUALLY SCROLL KARE TO AUTO SCROLL THODA DER KLIYE RUK JAYE =====
+document.addEventListener('click', function() {
+    stopAutoScroll();
+    setTimeout(() => {
+        startAutoScroll();
+    }, 3000);
+});
+
+document.body.addEventListener('touchmove', (e) => {
+    if (Math.abs(touchStartY - e.touches[0].clientY) < 10) {
+        e.preventDefault();
+    }
+}, { passive: false });
+</script>
+
+</body>
+</html>
